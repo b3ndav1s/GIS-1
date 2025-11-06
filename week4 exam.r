@@ -22,4 +22,21 @@ w_gii <- w_countries%>%
   select(iso3,country,gii_2010,gii_2019,diff)
 plot(w_gii["diff"], 
      pal = hcl.colors(9, "viridis"),
-     main = "Diference in inequality index of the years 2010 and 2019")              
+     main = "Diference in inequality index of the years 2010 and 2019")  
+
+---
+#Practice Fork – b3ndav1s
+
+tmap_mode("plot")
+
+GII_Map <- tm_shape(w_gii) +
+  tm_polygons(
+    fill = "diff", 
+    palette = "viridis", 
+    fill.legend = tm.legend("Inequality Index"),
+    style = "quantile") +
+  tm_title("Difference in GII between 2010 and 2019",)
+
+GII_Map
+---
+
